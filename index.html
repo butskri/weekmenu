@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weekmenu – Chez De Butskes</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f0f14;
+      --card: #18181f;
+      --gold: #d4af37;
+      --gold-soft: #b8962e;
+      --text: #f5f5f5;
+      --muted: #b3b3b3;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top, #1c1c24, #0f0f14 60%);
+      font-family: 'Montserrat', sans-serif;
+      color: var(--text);
+    }
+
+    .menu-wrapper {
+      max-width: 1000px;
+      margin: 4rem auto;
+      padding: 4rem 4rem;
+      background: var(--card);
+      border: 1px solid var(--gold-soft);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+      position: relative;
+    }
+
+    .menu-wrapper::before {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border: 1px solid rgba(212,175,55,0.4);
+      pointer-events: none;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 5rem;
+    }
+
+    header h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 4.5rem;
+      margin: 0;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    h2 {
+      color: var(--gold);
+      letter-spacing: 5px;
+      font-size: 0.8rem;
+    }
+
+    header .subtitle {
+      margin-top: 1rem;
+      font-size: 1rem;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .divider {
+      width: 140px;
+      height: 1px;
+      background: var(--gold);
+      margin: 2.5rem auto 0;
+      opacity: 0.8;
+    }
+
+    /* Strakke 2-koloms layout */
+    .week-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 6rem;
+      row-gap: 4.5rem;
+    }
+
+    .day-section {
+      text-align: center;
+      padding: 0 1rem;
+    }
+
+    .day-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.6rem;
+      margin-bottom: 1.8rem;
+      color: var(--gold);
+      letter-spacing: 2px;
+      position: relative;
+    }
+
+    .day-title::after {
+      content: "";
+      display: block;
+      width: 70px;
+      height: 1px;
+      background: var(--gold-soft);
+      margin: 1rem auto 0;
+      opacity: 0.6;
+    }
+
+    .meal {
+      margin: 2rem 0;
+    }
+
+    .meal-type {
+      font-size: 0.85rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.8rem;
+    }
+
+    .meal-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-style: italic;
+      color: var(--text);
+    }
+
+    footer {
+      margin-top: 5rem;
+      text-align: center;
+      font-size: 0.8rem;
+      letter-spacing: 3px;
+      color: var(--muted);
+    }
+
+    /* Mobiel: terug naar 1 kolom */
+    @media (max-width: 900px) {
+      .week-grid {
+        grid-template-columns: 1fr;
+        row-gap: 3.5rem;
+      }
+    }
+
+    @media print {
+      body { background: white; color: black; }
+      .menu-wrapper { box-shadow: none; border: 1px solid #ccc; }
+      header h1, .day-title { color: black; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="menu-wrapper">
+    <header>
+      <h1>Weekmenu</h1>
+      <h2>28/02/2026 - 06/03/2026</h2>
+      <div class="subtitle">Lekker eten chez De Butskes</div>
+      <div class="divider"></div>
+    </header>
+
+    <div class="week-grid">
+
+      <div class="day-section">
+        <div class="day-title">Zaterdag</div>
+        <div class="meal">
+          <div class="meal-type">Lunch (L+H)</div>
+          <div class="meal-name">Clubsandwich Royale</div>
+        </div>
+        <div class="meal">
+          <div class="meal-type">Lunch (K)</div>
+          <div class="meal-name">Clubsandwich Royale</div>
+        </div>
+        <div class="meal">
+          <div class="meal-type">Diner</div>
+          <div class="meal-name">Black Angus Burger met Truffelfriet</div>
+        </div>
+      </div>
+
+      <div class="day-section">
+        <div class="day-title">Zondag</div>
+        <div class="meal">
+          <div class="meal-type">Lunch</div>
+          <div class="meal-name">Verse Crêpes met Fruit</div>
+        </div>
+        <div class="meal">
+          <div class="meal-type">Diner</div>
+          <div class="meal-name">Soep van het Seizoen met Rustiek Brood</div>
+        </div>
+      </div>
+
+      <div class="day-section">
+        <div class="day-title">Maandag</div>
+        <div class="meal">
+          <div class="meal-type">Lunch</div>
+          <div class="meal-name">Carpaccio met Truffelolie</div>
+        </div>
+        <div class="meal">
+          <div class="meal-type">Diner</div>
+          <div class="meal-name">Tagliatelle met Runderstoof</div>
+        </div>
+      </div>
+
+      <div class="day-section">
+        <div class="day-title">Dinsdag</div>
+        <div class="meal">
+          <div class="meal-type">Lunch</div>
+          <div class="meal-name">Bisque van Tomaat en Basilicum</div>
+        </div>
+        <div class="meal">
+          <div class="meal-type">Diner</div>
+          <div class="meal-name">Kipfilet met Rode Wijnsaus</div>
+        </div>
+      </div>
+
+      <div class="day-section">
+        <div class="day-title">Woensdag</div>
+        <div class="meal">
+          <div class="meal-type">Lunch</div>
+          <div class="meal-name">Gegrilde Groenten op Brioche</div>
+        </div>
+        <div class="meal">
+          <div class="meal-type">Diner</div>
+          <div class="meal-name">Zalm met Citroenboter en Asperges</div>
+        </div>
+      </div>
+
+      <div class="day-section">
+        <div class="day-title">Donderdag</div>
+        <div class="meal">
+          <div class="meal-type">Lunch</div>
+          <div class="meal-name">Romige Burrata met Tomaat</div>
+        </div>
+        <div class="meal">
+          <div class="meal-type">Diner</div>
+          <div class="meal-name">Langzaam Gegaarde Runderstoof</div>
+        </div>
+      </div>
+
+      <div class="day-section">
+        <div class="day-title">Vrijdag</div>
+        <div class="meal">
+          <div class="meal-type">Lunch</div>
+          <div class="meal-name">Chef's Selectie</div>
+        </div>
+        <div class="meal">
+          <div class="meal-type">Diner</div>
+          <div class="meal-name">Houtoven Pizza met Prosciutto</div>
+        </div>
+      </div>
+
+    </div>
+
+    <footer>
+      Fine Dining Weekselectie • Elegant & Tijdloos
+    </footer>
+
+  </div>
+
+</body>
+</html>
